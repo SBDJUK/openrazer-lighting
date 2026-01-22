@@ -1,0 +1,11 @@
+[Unit]
+Description=Enable OpenRazer Effect at Startup
+After=multi-user.target
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/bin/openrazer-lighting
+Restart=on-failure
+User=root
+
+[Install]
+WantedBy=multi-user.target

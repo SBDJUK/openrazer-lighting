@@ -1,0 +1,33 @@
+#!/bin/bash
+
+effect_name="matrix_effect_spectrum"
+product_id="02A6"
+vendor_id="1532"
+
+find_device_path() {
+    find /sys/devices -type d -path "*$vendor_id:$product_id*" | while read -r root; do
+        effect_file_path="$root/$effect_name"
+        if [ -e "$effect_file_path" ]; then
+            echo "$effect_file_path"
+            return 0
+        fi
+    done
+    return 1
+}
+
+main() {
+    driver_path=$(find_device_path)
+    if [ -z "$driver_path" ]; then
+        echo "Driver path not found!"
+        return 1
+    fi
+
+    echo '1' > "$driver_path"
+    if [ $? -eq 0 ]; then
+        echo "$effect_name effect set."
+    else
+        echo "Error setting effect."
+    fi
+}
+
+main
